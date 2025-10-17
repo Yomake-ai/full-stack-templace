@@ -1,0 +1,2 @@
+-- Additional row level security policies can be defined here.
+-- This migration is intentionally left minimal for customization.
