@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
+import { isEnvConfigured } from '@/lib/env';
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -7,6 +8,13 @@ interface Params {
 
 export async function GET(request: NextRequest, { params }: Params) {
   try {
+    if (!isEnvConfigured()) {
+      return NextResponse.json(
+        { error: 'Supabase credentials missing. Complete the installation wizard first.' },
+        { status: 503 }
+      );
+    }
+
     const { id } = await params;
     const supabase = await createClient();
 
@@ -41,6 +49,13 @@ export async function GET(request: NextRequest, { params }: Params) {
 
 export async function PUT(request: NextRequest, { params }: Params) {
   try {
+    if (!isEnvConfigured()) {
+      return NextResponse.json(
+        { error: 'Supabase credentials missing. Complete the installation wizard first.' },
+        { status: 503 }
+      );
+    }
+
     const { id } = await params;
     const supabase = await createClient();
 
@@ -81,6 +96,13 @@ export async function PUT(request: NextRequest, { params }: Params) {
 
 export async function DELETE(request: NextRequest, { params }: Params) {
   try {
+    if (!isEnvConfigured()) {
+      return NextResponse.json(
+        { error: 'Supabase credentials missing. Complete the installation wizard first.' },
+        { status: 503 }
+      );
+    }
+
     const { id } = await params;
     const supabase = await createClient();
 

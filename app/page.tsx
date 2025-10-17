@@ -1,4 +1,10 @@
+import { InstallCallout } from '@/components/install/InstallCallout';
+import { getMissingEnvKeys, isEnvConfigured } from '@/lib/env';
+
 export default function Home() {
+  const envReady = isEnvConfigured();
+  const missingKeys = getMissingEnvKeys();
+
   return (
     <div className="relative flex min-h-screen flex-col">
       <header className="border-b">
@@ -29,6 +35,13 @@ export default function Home() {
         </div>
       </header>
       <main className="container flex flex-1 flex-col gap-16 py-16">
+        {!envReady && (
+          <InstallCallout
+            missingKeys={missingKeys}
+            heading="Optional installation wizard for first-time setup"
+            description="The template runs even without credentials. When you are ready to enable authentication and billing, open the wizard to enter Supabase and Stripe keys."
+          />
+        )}
         <section className="grid gap-8 md:grid-cols-3">
           <div className="rounded-lg border bg-card p-6 shadow-sm">
             <h2 className="text-xl font-semibold">Authentication</h2>

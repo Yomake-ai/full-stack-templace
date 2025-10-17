@@ -1,9 +1,17 @@
 import { headers } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { assertEnvAvailable, isEnvConfigured } from '@/lib/env';
 
 export async function POST(request: NextRequest) {
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  if (!isEnvConfigured()) {
+    return NextResponse.json(
+      { error: 'Stripe credentials missing. Complete the installation wizard first.' },
+      { status: 503 }
+    );
+  }
+
+  const stripe = new Stripe(assertEnvAvailable('STRIPE_SECRET_KEY'), {
     apiVersion: '2024-06-20',
   });
 
@@ -19,7 +27,7 @@ export async function POST(request: NextRequest) {
     const event = stripe.webhooks.constructEvent(
       payload,
       signature,
-      process.env.STRIPE_WEBHOOK_SECRET!
+      assertEnvAvailable('STRIPE_WEBHOOK_SECRET')
     );
 
     switch (event.type) {

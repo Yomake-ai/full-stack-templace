@@ -1,8 +1,13 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { SubscriptionStatus } from '@/components/billing/SubscriptionStatus';
+import { isEnvConfigured } from '@/lib/env';
 
 export default async function DashboardPage() {
+  if (!isEnvConfigured()) {
+    return null;
+  }
+
   const supabase = await createClient();
 
   const {

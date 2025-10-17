@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { isEnvConfigured } from '@/lib/env';
 
 interface BookingDetailPageProps {
   params: Promise<{ id: string }>;
@@ -8,6 +9,10 @@ interface BookingDetailPageProps {
 export default async function BookingDetailPage({
   params,
 }: BookingDetailPageProps) {
+  if (!isEnvConfigured()) {
+    return null;
+  }
+
   const { id } = await params;
   const supabase = await createClient();
 

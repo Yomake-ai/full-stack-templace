@@ -1,4 +1,6 @@
 import { PricingCard } from '@/components/billing/PricingCard';
+import { InstallCallout } from '@/components/install/InstallCallout';
+import { getMissingEnvKeys, isEnvConfigured } from '@/lib/env';
 
 const pricingPlans = [
   {
@@ -42,6 +44,9 @@ const pricingPlans = [
 ];
 
 export default function PricingPage() {
+  const envReady = isEnvConfigured();
+  const missingKeys = getMissingEnvKeys();
+
   return (
     <section className="container py-16 space-y-12">
       <div className="text-center space-y-4">
@@ -52,9 +57,16 @@ export default function PricingPage() {
           Choose the plan that fits your booking volume and business needs.
         </p>
       </div>
+      {!envReady && (
+        <InstallCallout
+          missingKeys={missingKeys}
+          heading="Complete setup to enable live billing"
+          description="Stripe checkout is disabled until the installation wizard stores your API keys. Plans remain visible so you can choose the right tier ahead of time."
+        />
+      )}
       <div className="grid gap-6 md:grid-cols-3">
         {pricingPlans.map((plan) => (
-          <PricingCard key={plan.name} plan={plan} />
+          <PricingCard key={plan.name} plan={plan} disabled={!envReady} />
         ))}
       </div>
     </section>

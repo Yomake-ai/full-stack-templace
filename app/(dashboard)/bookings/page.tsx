@@ -1,8 +1,13 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { BookingsList } from '@/components/bookings/BookingsList';
+import { isEnvConfigured } from '@/lib/env';
 
 export default async function BookingsPage() {
+  if (!isEnvConfigured()) {
+    return null;
+  }
+
   const supabase = await createClient();
 
   const {

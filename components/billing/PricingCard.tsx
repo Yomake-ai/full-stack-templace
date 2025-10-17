@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CheckoutButton } from './CheckoutButton';
 import { cn } from '@/lib/utils';
 
@@ -11,7 +12,7 @@ interface PricingPlan {
   highlighted?: boolean;
 }
 
-export function PricingCard({ plan }: { plan: PricingPlan }) {
+export function PricingCard({ plan, disabled = false }: { plan: PricingPlan; disabled?: boolean }) {
   return (
     <div
       className={cn(
@@ -42,7 +43,16 @@ export function PricingCard({ plan }: { plan: PricingPlan }) {
         </ul>
       </div>
       <div className="mt-6">
-        <CheckoutButton priceId={plan.priceId} />
+        {disabled ? (
+          <Link
+            href="/install"
+            className="inline-flex w-full items-center justify-center rounded-md border px-6 py-3 text-sm font-semibold transition hover:bg-muted"
+          >
+            Complete setup first
+          </Link>
+        ) : (
+          <CheckoutButton priceId={plan.priceId} />
+        )}
       </div>
     </div>
   );

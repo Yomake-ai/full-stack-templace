@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { assertEnvAvailable, isEnvConfigured } from '@/lib/env';
 
 export async function POST(request: NextRequest) {
   try {
-    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+    if (!isEnvConfigured()) {
+      return NextResponse.json(
+        { error: 'Stripe credentials missing. Complete the installation wizard first.' },
+        { status: 503 }
+      );
+    }
+
+    const stripe = new Stripe(assertEnvAvailable('STRIPE_SECRET_KEY'), {
       apiVersion: '2024-06-20',
     });
 
@@ -13,9 +21,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Customer ID is required' }, { status: 400 });
     }
 
+    const appUrl = assertEnvAvailable('NEXT_PUBLIC_APP_URL');
+
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard`,
+      return_url: `${appUrl}/dashboard`,
     });
 
     return NextResponse.json({ success: true, url: session.url });

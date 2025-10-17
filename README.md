@@ -33,9 +33,9 @@ Visit http://localhost:3000
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` and fill in your credentials.
+The template boots without environment variables so you can explore the UI immediately. When you are ready to connect Supabase and Stripe, visit `/install` to run the one-time wizard. It writes the values to `.env.local` and `.env`, updates `process.env`, and then redirects you away so the wizard stays admin-only.
 
-**Note**: In Yomake sandbox, this is done automatically.
+Prefer manual setup? Copy `.env.example` to `.env.local` and fill in the credentials yourself.
 
 ## Deployment
 
@@ -46,4 +46,3 @@ Deploy to Vercel with one click. Environment variables are managed in Vercel das
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Supabase Documentation](https://supabase.com/docs)
 - [shadcn/ui](https://ui.shadcn.com)
-# full-stack-templace

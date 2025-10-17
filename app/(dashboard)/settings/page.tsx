@@ -1,7 +1,12 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+import { isEnvConfigured } from '@/lib/env';
 
 export default async function SettingsPage() {
+  if (!isEnvConfigured()) {
+    return null;
+  }
+
   const supabase = await createClient();
 
   const {
